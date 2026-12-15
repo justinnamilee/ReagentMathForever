@@ -1,6 +1,7 @@
 ## Interface: 16001
 ## Title: ReagentMathForever
 ## Notes: Calculates missing crafting reagents.
-## Version: 0.1.0
+## Version: 1.0.0
+## IconTexture: Interface\Icons\INV_Misc_Food_14
 
-ReagentMath.lua
+ReagentMathForever.lua
