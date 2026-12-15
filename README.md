@@ -1,2 +1,26 @@
 # ReagentMathForever
-Basic addon to calculate how many things you should buy for recipes based on what you already have the most of.
+
+<img width="661" height="588" alt="image" src="https://github.com/user-attachments/assets/dd945baa-f4d2-454c-a1a4-815aacc59fae" />
+
+Incredibly basic addon that displays the missing quantities you need to buy based on
+the reagent you have the most of.
+
+## Install
+
+1. Grab the [latest release](https://github.com/justinnamilee/ReagentMathForever/releases),
+2. Extract the release `.zip` file to get the addon folder,
+3. Drop "ReagentMathForever" folder into `_forever_/Interface/AddOns` folder,
+4. Then do a `/reload` in the WoW UI.
+
+### Files in Release
+
+```
+ReagentMathForever.zip
+└── ReagentMathForever/
+    ├── ReagentMathForever.toc
+    └── ReagentMathForever.lua
+```
+
+## Problems?
+
+Open an Issue if something is broken or submit a Pull Request for fixes.
