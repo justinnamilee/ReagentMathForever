@@ -1,6 +1,6 @@
 # ReagentMathForever
 
-<img width="661" height="588" alt="image" src="https://github.com/user-attachments/assets/dd945baa-f4d2-454c-a1a4-815aacc59fae" />
+<p align="center"><img width="661" height="588" alt="image" src="https://github.com/user-attachments/assets/dd945baa-f4d2-454c-a1a4-815aacc59fae" /></p>
 
 Incredibly basic addon that displays the missing quantities you need to buy based on
 the reagent you have the most of.
