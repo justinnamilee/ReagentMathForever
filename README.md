@@ -17,6 +17,7 @@ the reagent you have the most of.
 ```
 ReagentMathForever.zip
 └── ReagentMathForever/
+    ├── LICENSE
     ├── ReagentMathForever.toc
     └── ReagentMathForever.lua
 ```
