@@ -56,9 +56,7 @@ local function Update()
                         local count = math.floor(owned / needed)
 
                         if count > 0 then
-                            potential = math.min(
-                                potential or count, count
-                            )
+                            potential = math.max(potential or 0, count)
                         end
 
                         break
