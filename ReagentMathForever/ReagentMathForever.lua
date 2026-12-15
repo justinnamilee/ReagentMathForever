@@ -100,36 +100,8 @@ end
 frame:SetScript("OnUpdate", function(_, delta)
     elapsed = elapsed + delta
 
-    if elapsed >= 0.25 then
+    if elapsed >= 0.75 then
         elapsed = 0
         Update()
     end
 end)
-
-SLASH_REAGENTMATH1 = "/rmdebug"
-
-SlashCmdList.REAGENTMATH = function()
-    local form = ProfessionsFrame.CraftingPage.SchematicForm
-
-    for _, slot in ipairs({form.Reagents:GetChildren()}) do
-        if slot:IsVisible() then
-            print("ReagentMath: visible slot")
-
-            local objects = {slot:GetRegions()}
-
-            if slot.Button then
-                for _, region in ipairs(
-                    {slot.Button:GetRegions()}
-                ) do
-                    table.insert(objects, region)
-                end
-            end
-
-            for _, region in ipairs(objects) do
-                if region:GetObjectType() == "FontString" then
-                    print("Text:", region:GetText())
-                end
-            end
-        end
-    end
-end
