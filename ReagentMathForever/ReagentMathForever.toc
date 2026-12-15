@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: ReagentMathForever
+## Notes: Calculates missing crafting reagents.
+## Version: 0.1.0
+
+ReagentMath.lua
