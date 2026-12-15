@@ -16,7 +16,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Package...
-        run: zip -r ReagentMathForever.zip ReagentMathForever/
+        run: |
+          cp LICENSE ReagentMathForever/
+          zip -r ReagentMathForever.zip ReagentMathForever/
 
       - name: Draft...
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
