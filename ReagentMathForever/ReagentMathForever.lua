@@ -80,7 +80,13 @@ local function Update()
 
             if not label then
                 local icon = button.Icon or button.icon or button
-                label = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+                -- An icon can belong to a child frame above the button's draw layers.
+                local owner = icon.GetFrameLevel and icon or icon:GetParent()
+                local overlay = CreateFrame("Frame", nil, owner)
+                overlay:SetAllPoints(icon)
+                overlay:SetFrameLevel(math.max(button:GetFrameLevel(), owner:GetFrameLevel()) + 5)
+                overlay:EnableMouse(false)
+                label = overlay:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
                 label:SetPoint("BOTTOMLEFT", icon, "BOTTOMLEFT", 2, 2)
                 label:SetTextColor(1, 0.65, 0.25)
                 label:SetShadowColor(0, 0, 0, 1)
