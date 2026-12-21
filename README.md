@@ -1,6 +1,6 @@
 # ReagentMathForever
 
-<img width="1182" height="1054" alt="image" src="https://github.com/user-attachments/assets/8a8fe12d-d77d-4fc6-849d-188726b41192" />
+<p align="center"><img width="1182" height="1054" alt="image" src="https://github.com/user-attachments/assets/8a8fe12d-d77d-4fc6-849d-188726b41192" /></p>
 
 Incredibly basic addon that displays the missing quantities of other reagents you
 need to get based on the reagent you have the most of.
