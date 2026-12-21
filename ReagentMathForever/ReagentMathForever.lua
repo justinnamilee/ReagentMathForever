@@ -50,11 +50,10 @@ local function Update()
             local label = labels[button]
 
             if not label then
-                -- Forever's input overlay covers the full reagent button.
                 label = button.InputOverlay:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
                 local font, size = label:GetFont()
                 label:SetFont(font, size, "OUTLINE")
-                label:SetPoint("BOTTOMLEFT", button.InputOverlay, "BOTTOMLEFT", 2, 2)
+                label:SetPoint("BOTTOMLEFT", button.InputOverlay, "BOTTOMLEFT", 3, 4)
                 label:SetTextColor(0.0, 0.95, 1.0);
                 label:SetShadowColor(0, 0, 0, 1)
                 label:SetShadowOffset(1, -1)
