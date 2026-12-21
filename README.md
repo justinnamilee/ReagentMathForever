@@ -1,9 +1,9 @@
 # ReagentMathForever
 
-<p align="center"><img width="661" height="588" alt="image" src="https://github.com/user-attachments/assets/dd945baa-f4d2-454c-a1a4-815aacc59fae" /></p>
+<img width="1182" height="1054" alt="image" src="https://github.com/user-attachments/assets/8a8fe12d-d77d-4fc6-849d-188726b41192" />
 
-Incredibly basic addon that displays the missing quantities you need to buy based on
-the reagent you have the most of.
+Incredibly basic addon that displays the missing quantities of other reagents you
+need to get based on the reagent you have the most of.
 
 ## Install
 
