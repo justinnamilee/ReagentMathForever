@@ -12,55 +12,26 @@ local function Update()
         and ProfessionsFrame.CraftingPage
 
     local form = page and page.SchematicForm
-    local container = form and form.Reagents
-
-    if not container or not container:IsVisible() then
+    if not form or not form:IsVisible() or not form.reagentSlotPool then
         return
     end
 
     local reagents = {}
     local potential
 
-    for _, slot in ipairs({container:GetChildren()}) do
-        if slot:IsVisible() then
-            local objects = {slot:GetRegions()}
+    for slot in form.reagentSlotPool:EnumerateActive() do
+        if slot:IsVisible() and slot:GetParent() == form.Reagents then
+            local text = slot.Name:GetText() or ""
+            text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+            local owned, needed = text:match("(%d+)%s*/%s*(%d+)")
+            owned = tonumber(owned)
+            needed = tonumber(needed)
 
-            if slot.Button then
-                for _, region in ipairs(
-                    {slot.Button:GetRegions()}
-                ) do
-                    table.insert(objects, region)
-                end
-            end
-
-            for _, region in ipairs(objects) do
-                if region:GetObjectType() == "FontString" then
-                    local text = region:GetText() or ""
-
-                    text = text:gsub("|c%x%x%x%x%x%x%x%x", "")
-                    text = text:gsub("|r", "")
-
-                    local owned, needed =
-                        text:match("(%d+)%s*/%s*(%d+)")
-
-                    owned = tonumber(owned)
-                    needed = tonumber(needed)
-
-                    if owned and needed and needed > 0 then
-                        table.insert(reagents, {
-                            slot = slot,
-                            owned = owned,
-                            needed = needed
-                        })
-
-                        local count = math.floor(owned / needed)
-
-                        if count > 0 then
-                            potential = math.max(potential or 0, count)
-                        end
-
-                        break
-                    end
+            if owned and needed and needed > 0 then
+                table.insert(reagents, { button = slot.Button, owned = owned, needed = needed })
+                local count = math.floor(owned / needed)
+                if count > 0 then
+                    potential = math.max(potential or 0, count)
                 end
             end
         end
@@ -74,23 +45,23 @@ local function Update()
             potential * reagent.needed - reagent.owned
         )
 
-        local slot = reagent.slot
-
-        if not labels[slot] then
-            local label = slot:CreateFontString(
-                nil, "OVERLAY", "GameFontNormalSmall"
-            )
-
-            label:SetPoint("LEFT", slot, "RIGHT", 6, 0)
-            label:SetTextColor(1, 0.65, 0.25)
-            label:SetJustifyH("LEFT")
-
-            labels[slot] = label
-        end
-
         if missing > 0 then
-            labels[slot]:SetText("Buy " .. missing)
-            labels[slot]:Show()
+            local button = reagent.button
+            local label = labels[button]
+
+            if not label then
+                label = button.InputOverlay:CreateFontString(nil, "OVERLAY", "NumberFontNormal")
+                local font, size = label:GetFont()
+                label:SetFont(font, size, "OUTLINE")
+                label:SetPoint("BOTTOMLEFT", button.InputOverlay, "BOTTOMLEFT", 3, 4)
+                label:SetTextColor(0.0, 0.95, 1.0);
+                label:SetShadowColor(0, 0, 0, 1)
+                label:SetShadowOffset(1, -1)
+                labels[button] = label
+            end
+
+            label:SetText("[" .. missing .. "]")
+            label:Show()
         end
     end
 end
